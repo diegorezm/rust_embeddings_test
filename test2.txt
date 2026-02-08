@@ -1,0 +1,17 @@
+Technical Specification: Void-OS
+The Void-OS kernel is a microkernel written in Zig. It focuses on
+capability-based security and zero-cost abstractions for embedded
+robotics. Unlike Linux, it does not use a monolithic driver model,
+allowing for hot-swapping hardware components without a reboot.
+
+History: The Great Reset of 2029
+Following the global server farm collapse of 2029, the internet
+was decentralized into the 'Mesh-Net'. This transition marked the
+end of centralized social media and the beginning of peer-to-peer
+sovereign identity protocols.
+
+Botanical Entry: Lunar Ferns
+Lunar Ferns are bio-luminescent plants discovered in the
+craters of the moon. They survive on minimal UV radiation
+and process carbon dioxide into oxygen at three times the
+rate of terrestrial ferns. They glow a soft cyan when touched.

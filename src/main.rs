@@ -7,7 +7,6 @@ use fastembed::TextEmbedding;
 use futures::StreamExt;
 use lancedb::{
     connect,
-    database::CreateTableMode,
     query::{ExecutableQuery, QueryBase},
 };
 use std::sync::Arc; // Needed for .next() on results
@@ -83,12 +82,19 @@ async fn index_file(db: &lancedb::Connection, model: &mut TextEmbedding, path: &
         ],
     )?;
 
-    let reader = RecordBatchIterator::new(vec![Ok(batch)], schema.clone());
+    let reader = RecordBatchIterator::new(vec![Ok(batch.clone())], schema.clone());
+    let table_name = "documents";
 
-    db.create_table("documents", reader)
-        .mode(CreateTableMode::Overwrite)
-        .execute()
-        .await?;
+    match db.open_table(table_name).execute().await {
+        Ok(table) => {
+            println!("Table exists. Appending {} new chunks...", batch.num_rows());
+            table.add(reader).execute().await?;
+        }
+        Err(_) => {
+            println!("Table not found. Creating new table '{}'...", table_name);
+            db.create_table(table_name, reader).execute().await?;
+        }
+    }
 
     println!("File indexed successfully.");
     Ok(())
