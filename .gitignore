@@ -1,0 +1,3 @@
+/target
+lancedb_data/
+.fastembed_cache/

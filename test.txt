@@ -1,0 +1,18 @@
+Project: Nebula
+Status: Experimental
+Description: Nebula is a distributed task orchestrator built in Rust.
+It uses a Gossip protocol for cluster membership and a custom WAL
+(Write Ahead Log) for persistence. The primary goal is to handle
+millions of short-lived cron jobs across a multi-region setup.
+
+Recipe: Space Coffee
+Ingredients: 2 shots of espresso, 1 tsp of maple syrup, a pinch of cinnamon.
+Instructions: Brew the espresso, stir in the syrup while hot, and top with
+cinnamon. This drink was designed for low-gravity environments to
+provide a quick caffeine kick without messy foam.
+
+Biography: Captain Elara
+Elara served as a lead navigator for the Europa-7 mission. She is
+famous for calculating a manual slingshot maneuver around Jupiter
+when the main flight computer failed in 2042. She loves jazz music
+and playing the cello during long hauls.
